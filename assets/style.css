@@ -1,0 +1,1345 @@
+:root {
+  /* ===== White base (default) ===== */
+  --bg: #ffffff;
+  --panel: rgba(0, 0, 0, 0.03);
+  --panel2: rgba(0, 0, 0, 0.06);
+  --text: rgba(0, 0, 0, 0.88);
+  --muted: rgba(0, 0, 0, 0.58);
+  --line: rgba(0, 0, 0, 0.12);
+
+  --accent: #2f6bff;
+  --good: #2fbf88;
+
+  /* ★左ツールバーをネイビーにする */
+  --navy: #0b2a4a;
+  --navyText: #ffffff;
+
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --r: 16px;
+
+  /* 合計列の色（淡い水色） */
+  --totalBg: rgba(60, 170, 220, 0.18);
+  --totalBg2: rgba(60, 170, 220, 0.26);
+
+  /* ★透け防止：sticky用の不透明背景 */
+  --stickyThBg: #f8f9fc; /* ヘッダ */
+  --stickyTdBg: #ffffff; /* 行名 */
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans JP";
+}
+
+/* Dark (optional) */
+body[data-theme="dark"] {
+  --bg: #0b1220;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel2: rgba(255, 255, 255, 0.1);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.68);
+  --line: rgba(255, 255, 255, 0.12);
+
+  --accent: #7aa2ff;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+  --totalBg: rgba(60, 170, 220, 0.22);
+  --totalBg2: rgba(60, 170, 220, 0.3);
+
+  --stickyThBg: #0e1420;
+  --stickyTdBg: #0b1220;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+
+  /* ★背景グラデーション完全撤廃（共通） */
+  background: var(--bg);
+  background-image: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Topbar（白ベース） ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.crumb {
+  font-size: 12px;
+  color: var(--muted);
+}
+.title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 2px;
+}
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.content {
+  padding: 16px 18px 28px;
+  flex: 1;
+}
+
+.pageGrid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.pageGrid.single {
+  grid-template-columns: 1fr;
+}
+
+/* ===== Left tools: Navy ===== */
+.tools {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--navy);
+  color: var(--navyText);
+  border-radius: var(--r);
+  padding: 12px;
+  position: sticky;
+  top: 78px;
+  max-height: calc(100vh - 98px);
+  overflow: auto;
+}
+/* tools内の文字色 */
+.tools .muted {
+  color: rgba(255, 255, 255, 0.7);
+}
+.tools .notice {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+}
+.tools .notice h3 {
+  color: #fff;
+}
+.tools .notice li {
+  color: rgba(255, 255, 255, 0.88);
+}
+.tools .field label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* tools内の入力は白ベースにして視認性確保 */
+.tools .field input,
+.tools .field select,
+.tools .field textarea {
+  background: rgba(255, 255, 255, 0.96);
+  color: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+.tools .field input::placeholder {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+.view {
+  min-width: 0;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-weight: 800;
+}
+body[data-theme="dark"] .btn {
+  background: rgba(255, 255, 255, 0.1);
+}
+.btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+body[data-theme="dark"] .btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.primary {
+  background: rgba(47, 107, 255, 0.14);
+  border-color: rgba(47, 107, 255, 0.28);
+}
+body[data-theme="dark"] .btn.primary {
+  background: rgba(122, 162, 255, 0.22);
+  border-color: rgba(122, 162, 255, 0.38);
+}
+.btn.primary:hover {
+  background: rgba(47, 107, 255, 0.18);
+}
+body[data-theme="dark"] .btn.primary:hover {
+  background: rgba(122, 162, 255, 0.28);
+}
+
+/* tools内のボタンは白文字 */
+.tools .btn,
+.tools .btn.ghost,
+.tools .btn.primary {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+}
+.tools .btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.tools .btn.primary {
+  background: rgba(255, 255, 255, 0.14);
+}
+.tools .btn.primary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.topLink {
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.03);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+body[data-theme="dark"] .topLink {
+  background: rgba(255, 255, 255, 0.06);
+}
+.topLink:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body[data-theme="dark"] .topLink:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 13px;
+}
+body[data-theme="dark"] .chip {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--good);
+  box-shadow: 0 0 0 3px rgba(47, 191, 136, 0.18);
+}
+
+.notice {
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: var(--r);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+body[data-theme="dark"] .notice {
+  background: rgba(255, 255, 255, 0.06);
+}
+.notice h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+.notice ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.notice li {
+  margin: 6px 0;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 12px;
+}
+.hr {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 12px 0;
+}
+body[data-theme="dark"] .hr {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.field label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.field input,
+.field select,
+.field textarea {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 10px;
+  outline: none;
+}
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea {
+  background: rgba(20, 22, 28, 0.95);
+}
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--r);
+  padding: 12px;
+}
+.k {
+  font-size: 12px;
+  color: var(--muted);
+}
+.v {
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 6px;
+}
+.sub {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== Table ===== */
+.tableWrap {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.thead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.tTitle {
+  font-weight: 900;
+}
+.tTools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 表は横スクロール＋縦は表内スクロール */
+.scrollX {
+  overflow: auto;
+  max-height: calc(100vh - 220px);
+  overscroll-behavior: contain;
+
+  /* ★透け対策：描画レイヤ安定 */
+  position: relative;
+  isolation: isolate;
+}
+
+/* グループ別集計は少し低めに */
+.groupSummary .scrollX {
+  max-height: 320px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+body[data-theme="dark"] th,
+body[data-theme="dark"] td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th {
+  position: sticky;
+  top: 0;
+
+  /* ★透け防止：不透明に固定 */
+  background: var(--stickyThBg);
+
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.72);
+  text-align: left;
+
+  /* ★ヘッダは常に最前面 */
+  z-index: 30;
+
+  /* ★重なりを綺麗にする */
+  background-clip: padding-box;
+}
+body[data-theme="dark"] th {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+tr:hover td {
+  background: rgba(0, 0, 0, 0.03);
+}
+body[data-theme="dark"] tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+td.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Sticky column (店舗名) ===== */
+.sticky-col {
+  position: sticky;
+  left: 0;
+
+  /* ★透け防止：不透明に固定 */
+  background: var(--stickyTdBg);
+  background-clip: padding-box;
+
+  /* ★ヘッダよりは下、通常セルより上 */
+  z-index: 15;
+
+  /* 見切れを綺麗に */
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+body[data-theme="dark"] .sticky-col {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* th の sticky-col は交点なので最前面に */
+th.sticky-col {
+  z-index: 60;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+body[data-theme="dark"] th.sticky-col {
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ===== Total columns highlight (合計列だけ) ===== */
+th.col-total,
+td.col-total {
+  background: var(--totalBg);
+  font-weight: 900;
+
+  /* ★透け防止 */
+  background-clip: padding-box;
+}
+tr:hover td.col-total {
+  background: var(--totalBg2);
+}
+
+/* sticky + total の重なり */
+.sticky-col.col-total {
+  background: color-mix(in srgb, var(--totalBg) 75%, var(--stickyTdBg) 25%);
+}
+th.sticky-col.col-total {
+  background: color-mix(in srgb, var(--totalBg) 75%, var(--stickyThBg) 25%);
+}
+
+/* ===== Group summary total row ===== */
+.row-total td {
+  font-weight: 900;
+  border-top: 2px solid rgba(0, 0, 0, 0.22);
+}
+body[data-theme="dark"] .row-total td {
+  border-top: 2px solid rgba(255, 255, 255, 0.22);
+}
+
+/* TOP hub */
+.hubRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.chooser {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--r);
+  padding: 12px;
+  width: min(520px, 100%);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+}
+.hubLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.hubLink {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--r);
+  padding: 14px;
+  display: block;
+}
+.hubLink:hover {
+  background: var(--panel2);
+}
+.hubLink b {
+  display: block;
+  font-size: 14px;
+}
+.hubLink span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* master tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tab {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+  user-select: none;
+}
+body[data-theme="dark"] .tab {
+  background: rgba(255, 255, 255, 0.06);
+}
+.tab:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+body[data-theme="dark"] .tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.tab.active {
+  background: rgba(47, 107, 255, 0.12);
+  border-color: rgba(47, 107, 255, 0.28);
+}
+body[data-theme="dark"] .tab.active {
+  background: rgba(122, 162, 255, 0.18);
+  border-color: rgba(122, 162, 255, 0.38);
+}
+.cellEdit {
+  padding: 0;
+}
+.cellEdit input,
+.cellEdit select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 10px;
+  outline: none;
+}
+.cellEdit input:focus,
+.cellEdit select:focus {
+  background: rgba(47, 107, 255, 0.08);
+}
+body[data-theme="dark"] .cellEdit input:focus,
+body[data-theme="dark"] .cellEdit select:focus {
+  background: rgba(122, 162, 255, 0.1);
+}
+
+/* modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 80;
+}
+.modal.open {
+  display: block;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.panel {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, calc(100% - 28px));
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+body[data-theme="dark"] .panel {
+  background: rgba(14, 20, 32, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.pHead,
+.pFoot {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+body[data-theme="dark"] .pHead,
+body[data-theme="dark"] .pFoot {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pFoot {
+  border-bottom: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  justify-content: flex-end;
+  gap: 10px;
+}
+body[data-theme="dark"] .pFoot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pBody {
+  padding: 14px;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+code {
+  font-family: var(--mono);
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+body[data-theme="dark"] code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* theme helper */
+body {
+  color-scheme: light;
+}
+body[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* option */
+select option {
+  background: #fff !important;
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+body[data-theme="dark"] select option {
+  background: #0b1220 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* （保険）もし他要素に background-image が残っても消す */
+.app,
+#app {
+  background-image: none !important;
+}
+
+@media (max-width: 980px) {
+  .pageGrid {
+    grid-template-columns: 1fr;
+  }
+  .tools {
+    position: static;
+    max-height: none;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+  .hubLinks {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== FIX: stickyヘッダ/行名が本文より奥に回って“透けて見える”問題を強制解決 ===== */
+/* app.js が th に inline z-index を付けるため、ここは !important で上書きする */
+
+.tableWrap thead th {
+  z-index: 2000 !important; /* 本文tdより確実に上 */
+  background: var(--stickyThBg) !important; /* 不透明固定 */
+  opacity: 1 !important;
+}
+
+.tableWrap thead th.sticky-col {
+  z-index: 3000 !important; /* 交点（ヘッダ×行名）は最前面 */
+  background: var(--stickyThBg) !important;
+}
+
+.tableWrap td.sticky-col {
+  z-index: 1500 !important; /* 行名は本文より上、ヘッダより下 */
+  background: var(--stickyTdBg) !important;
+  opacity: 1 !important;
+}
+
+/* 合計列も不透明寄りに（薄い水色でも下が見えないように） */
+.tableWrap th.col-total,
+.tableWrap td.col-total {
+  opacity: 1 !important;
+}
+
+/* たまに blur/backdrop-filter が絡むと透けっぽく見えるので無効化 */
+.tableWrap thead th {
+  backdrop-filter: none !important;
+}
+
+/* ===== LIFE: 見出しが薄くて“消し飛ぶ”問題対策（画像準拠） ===== */
+.tableWrap .life-h-aupay {
+  background: #0b2a4a !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+  opacity: 1 !important;
+}
+.tableWrap .life-h-cat {
+  background: #0b2a4a !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+.tableWrap .life-h-sub {
+  background: #f3f5f8 !important;
+  color: rgba(0, 0, 0, 0.78) !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+/* stickyヘッダの透け抑止（lifeも確実に） */
+.tableWrap thead th.life-h-aupay,
+.tableWrap thead th.life-h-cat,
+.tableWrap thead th.life-h-sub {
+  z-index: 2100 !important;
+}
+
+/* =========================================================
+   PLUS1（#tblPlus1）だけ：ヘッダ中央寄せ＋画像っぽい配色
+   ※他ページへ影響しないスコープ指定
+========================================================= */
+
+/* 画像っぽい配色（必要ならここだけ微調整） */
+:root {
+  --p1-top: #0b2a4a; /* 最上段/帯：濃紺 */
+  --p1-band: #113a56; /* 2〜4段目：濃紺(少し差) */
+  --p1-leaf: #a9def0; /* 末端見出し（販売数/付帯率の行）：水色 */
+  --p1-total: #e9e9e9; /* 総数ブロックの背景 */
+}
+
+/* plus1 の thead 全体：文字をはっきり */
+#tblPlus1 thead th {
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* 1段目：au +1 collection / 金額は全て税抜（濃紺） */
+#tblPlus1 thead tr:nth-child(1) th {
+  background: var(--p1-top) !important;
+  color: #fff !important;
+  text-align: left;
+}
+
+/* ★「au +1 collection」を真ん中に */
+#tblPlus1 thead tr:nth-child(1) th[colspan] {
+  text-align: center !important;
+}
+
+/* 2段目〜4段目：濃紺帯（カテゴリ行） */
+#tblPlus1 thead tr:nth-child(2) th,
+#tblPlus1 thead tr:nth-child(3) th,
+#tblPlus1 thead tr:nth-child(4) th {
+  background: var(--p1-band) !important;
+  color: #fff !important;
+}
+
+/* 5段目（葉）：販売数/付帯率（薄い水色） */
+#tblPlus1 thead tr:nth-child(5) th {
+  background: var(--p1-leaf) !important;
+  color: rgba(0, 0, 0, 0.86) !important;
+}
+
+/* 総数ブロック（右端2列）だけグレー寄せ
+   ※列数が増減するので “最後から2列” で指定 */
+#tblPlus1 thead th:nth-last-child(-n + 2),
+#tblPlus1 tbody td:nth-last-child(-n + 2) {
+  background: var(--p1-total) !important;
+}
+
+/* 交点（stickyヘッダ×sticky列）が濃紺のときも破綻しないように */
+#tblPlus1 thead th.sticky-col {
+  background: var(--p1-band) !important;
+  color: #fff !important;
+}
+
+/* =========================
+   SOUHAN (総販) 画像準拠：ヘッダ帯 + 合計列のみ
+   対象: #tblSouhan / #tblSouhanGroupSummary のみ
+   ※本文セルのブロック塗りはしない（崩れ防止）
+========================= */
+
+/* 罫線は “総販だけ” 少しはっきり（やり過ぎない） */
+#tblSouhan th,
+#tblSouhan td,
+#tblSouhanGroupSummary th,
+#tblSouhanGroupSummary td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.18) !important;
+}
+
+/* ヘッダ：画像みたいに帯を作る（blk-* が付いてる前提） */
+#tblSouhan thead th.blk-new,
+#tblSouhanGroupSummary thead th.blk-new {
+  background: #35a9df !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+}
+#tblSouhan thead th.blk-chg,
+#tblSouhanGroupSummary thead th.blk-chg {
+  background: #0c2e3f !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+}
+#tblSouhan thead th.blk-move,
+#tblSouhanGroupSummary thead th.blk-move {
+  background: #eaa8df !important;
+  color: #1a1a1a !important;
+  font-weight: 900 !important;
+}
+#tblSouhan thead th.blk-single,
+#tblSouhanGroupSummary thead th.blk-single {
+  background: #9fe2ff !important;
+  color: #083245 !important;
+  font-weight: 900 !important;
+}
+#tblSouhan thead th.blk-sum,
+#tblSouhanGroupSummary thead th.blk-sum {
+  background: #0b2a4a !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+}
+#tblSouhan thead th.blk-kpi,
+#tblSouhanGroupSummary thead th.blk-kpi {
+  background: #0b2a4a !important;
+  color: #fff !important;
+  font-weight: 900 !important;
+}
+
+/* 合計列（.col-total）は総販だけ水色に寄せる */
+#tblSouhan th.col-total,
+#tblSouhan td.col-total,
+#tblSouhanGroupSummary th.col-total,
+#tblSouhanGroupSummary td.col-total {
+  background: rgba(53, 169, 223, 0.22) !important;
+  font-weight: 900 !important;
+}
+
+/* 「総販計」列(41)は濃く（blk-sum + col-total の交差） */
+#tblSouhan th.blk-sum.col-total,
+#tblSouhan td.blk-sum.col-total,
+#tblSouhanGroupSummary th.blk-sum.col-total,
+#tblSouhanGroupSummary td.blk-sum.col-total {
+  background: #0b2a4a !important;
+  color: #fff !important;
+}
+
+/* sticky 交点の透け防止（総販だけ） */
+/* SOUHAN: ヘッダのデフォ背景は “blk-*以外” だけに適用 */
+#tblSouhan thead th:not([class*="blk-"]),
+#tblSouhanGroupSummary thead th:not([class*="blk-"]) {
+  background: var(--stickyThBg) !important;
+}
+
+#tblSouhan thead th.sticky-col {
+  background: #bfe8f7 !important; /* 画像の左上の水色寄せ */
+  color: rgba(0, 0, 0, 0.82) !important;
+  font-weight: 900 !important;
+}
+#tblSouhan td.sticky-col {
+  background: var(--stickyTdBg) !important;
+}
+
+/* Dark theme 時は帯のコントラストだけ調整（任意） */
+body[data-theme="dark"] #tblSouhan td.sticky-col {
+  background: var(--stickyTdBg) !important;
+}
+
+/* ===== SOUHAN: NOTE帯（実行計画・・・）を淡い水色に ===== */
+.tableWrap thead th.blk-note {
+  background: #bfe6f5; /* 淡い水色（画像寄せ） */
+  color: rgba(0, 0, 0, 0.78);
+  font-weight: 800;
+  opacity: 1;
+  background-clip: padding-box;
+}
+
+/* Dark */
+body[data-theme="dark"] .tableWrap thead th.blk-note {
+  background: rgba(90, 170, 210, 0.32);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ===== SOUHAN: NOTE帯セル（実行計画…） ===== */
+.tableWrap thead th.blk-note {
+  background: #bfe6f5;
+  color: rgba(0, 0, 0, 0.78);
+  font-weight: 800;
+  opacity: 1;
+  background-clip: padding-box;
+}
+
+/* NOTE帯テキストを中央に（必要なら） */
+.tableWrap thead th.blk-note.note-title {
+  text-align: center;
+}
+
+/* ===== SOUHAN: ずれの主因（空の仕切り列）を固定幅化 ===== */
+.tableWrap thead th.gap-col,
+.tableWrap td.gap-col {
+  width: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  padding: 0 !important;
+}
+
+/* 見た目の「区切り線」も安定させたい場合 */
+.tableWrap thead th.gap-col,
+.tableWrap td.gap-col {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* dark */
+body[data-theme="dark"] .tableWrap thead th.blk-note {
+  background: rgba(90, 170, 210, 0.32);
+  color: rgba(255, 255, 255, 0.92);
+}
+body[data-theme="dark"] .tableWrap thead th.gap-col,
+body[data-theme="dark"] .tableWrap td.gap-col {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* SOUHAN: NOTE帯（実行計画…）淡い水色 */
+.tableWrap thead th.blk-note {
+  background: #bfe6f5 !important;
+  color: rgba(0, 0, 0, 0.78) !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  background-clip: padding-box;
+}
+
+/* NOTE帯タイトルは中央 */
+.tableWrap thead th.note-title {
+  text-align: center !important;
+}
+
+/* 仕切り列（gap-col）を“完全に固定” */
+.tableWrap thead th.gap-col,
+.tableWrap td.gap-col {
+  width: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  padding: 0 !important;
+  background: #bfe6f5 !important; /* 画像の左の淡い水色っぽく */
+  border-left: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ★stickyのtop算出ブレを減らす：theadの行高・line-heightを固定寄りに */
+.tableWrap thead th {
+  line-height: 1.15 !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* dark */
+body[data-theme="dark"] .tableWrap thead th.blk-note {
+  background: rgba(90, 170, 210, 0.32) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+body[data-theme="dark"] .tableWrap thead th.gap-col,
+body[data-theme="dark"] .tableWrap td.gap-col {
+  background: rgba(90, 170, 210, 0.22) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.tableWrap thead tr:nth-child(1) {
+  height: 36px !important;
+}
+.tableWrap thead tr:nth-child(2) {
+  height: 36px !important;
+}
+.tableWrap thead tr:nth-child(3) {
+  height: 36px !important;
+}
+.tableWrap thead tr:nth-child(4) {
+  height: 36px !important;
+}
+
+/* ===========================
+   Network table (scoped)
+   =========================== */
+
+/* まずテキストを強制的に可視化（最重要） */
+#tblNetwork,
+#tblNetwork th,
+#tblNetwork td {
+  color: rgba(0, 0, 0, 0.88) !important;
+  -webkit-text-fill-color: rgba(0, 0, 0, 0.88) !important;
+}
+
+/* 数値セルも念押し */
+#tblNetwork td.num,
+#tblNetwork td[class*="num"],
+#tblNetwork .num {
+  color: rgba(0, 0, 0, 0.88) !important;
+  -webkit-text-fill-color: rgba(0, 0, 0, 0.88) !important;
+}
+
+/* 見た目寄せ */
+#tblNetwork thead th {
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 大枠ヘッダ（固定/ルータ） */
+#tblNetwork thead th.grp-fixed {
+  background: rgba(160, 210, 230, 0.55);
+}
+#tblNetwork thead th.grp-router {
+  background: rgba(200, 225, 235, 0.55);
+}
+
+/* サービス帯（画像雰囲気） */
+#tblNetwork thead th.blk-auh,
+#tblNetwork td.blk-auh {
+  background: #f4c7b5;
+}
+
+#tblNetwork thead th.blk-com,
+#tblNetwork td.blk-com {
+  background: #f6f3a5;
+}
+
+#tblNetwork thead th.blk-big,
+#tblNetwork td.blk-big {
+  background: #bfe9f6;
+}
+
+#tblNetwork thead th.blk-catv,
+#tblNetwork td.blk-catv {
+  background: #e7c0e8;
+}
+
+#tblNetwork thead th.blk-jcom,
+#tblNetwork td.blk-jcom {
+  background: #f2d5b3;
+}
+
+#tblNetwork thead th.blk-catvsum,
+#tblNetwork td.blk-catvsum {
+  background: #e8c6ea;
+}
+
+#tblNetwork thead th.blk-fixed,
+#tblNetwork td.blk-fixed {
+  background: #f6e7b8;
+}
+
+#tblNetwork thead th.blk-alt,
+#tblNetwork td.blk-alt {
+  background: #f1b27f;
+}
+
+#tblNetwork thead th.blk-wimax,
+#tblNetwork td.blk-wimax {
+  background: #a8eaf2;
+}
+
+#tblNetwork thead th.blk-router,
+#tblNetwork td.blk-router {
+  background: #f7f2b3;
+}
+
+/* 小計/合計の強調（列） */
+#tblNetwork .col-sub {
+  font-weight: 800;
+}
+#tblNetwork .col-total {
+  font-weight: 900;
+}
+
+/* 境界を強めて見やすく */
+#tblNetwork th.col-sub,
+#tblNetwork td.col-sub {
+  border-left: 2px solid rgba(0, 0, 0, 0.22);
+}
+#tblNetwork th.col-total,
+#tblNetwork td.col-total {
+  border-left: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+/* 合計行（tfoot） */
+#tblNetwork tfoot td {
+  font-weight: 900;
+  background: rgba(0, 0, 0, 0.06);
+}
+#tblNetwork tfoot td.row-total-label {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* 店舗名列の境界 */
+#tblNetwork .sticky-col {
+  border-right: 2px solid rgba(0, 0, 0, 0.18);
+}
+
+/* ===== Excelっぽい罫線/詰め感 ===== */
+#tblNetwork {
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#tblNetwork th,
+#tblNetwork td {
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  padding: 4px 6px;
+}
+
+/* ヘッダを詰める（最上段含む） */
+#tblNetwork thead th {
+  padding: 3px 6px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* 最上段（固定/ルータ）の左空白を“存在感なし”にする */
+#tblNetwork thead tr:first-child th {
+  background: transparent !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.55);
+  border-left: 1px solid rgba(0, 0, 0, 0.55);
+  border-right: 1px solid rgba(0, 0, 0, 0.55);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+/* “固定/ルータ”のセルは白でOK（画像も白っぽい） */
+#tblNetwork thead th.grp-fixed,
+#tblNetwork thead th.grp-router {
+  background: #fff !important;
+}
+
+/* ===== ヘッダ帯色を強制（共通CSSの白背景に勝つ） ===== */
+#tblNetwork thead th.blk-auh {
+  background: #f4c7b5 !important;
+}
+#tblNetwork thead th.blk-com {
+  background: #f6f3a5 !important;
+}
+#tblNetwork thead th.blk-big {
+  background: #bfe9f6 !important;
+}
+#tblNetwork thead th.blk-catv {
+  background: #e7c0e8 !important;
+}
+#tblNetwork thead th.blk-jcom {
+  background: #f2d5b3 !important;
+}
+#tblNetwork thead th.blk-catvsum {
+  background: #e8c6ea !important;
+}
+#tblNetwork thead th.blk-fixed {
+  background: #f6e7b8 !important;
+}
+#tblNetwork thead th.blk-alt {
+  background: #f1b27f !important;
+}
+#tblNetwork thead th.blk-wimax {
+  background: #a8eaf2 !important;
+}
+#tblNetwork thead th.blk-router {
+  background: #f7f2b3 !important;
+}
+
+/* ボディの色は少し薄めに（画像はヘッダ＞ボディで濃淡がある） */
+#tblNetwork tbody td.blk-auh {
+  background: rgba(244, 199, 181, 0.65) !important;
+}
+#tblNetwork tbody td.blk-com {
+  background: rgba(246, 243, 165, 0.65) !important;
+}
+#tblNetwork tbody td.blk-big {
+  background: rgba(191, 233, 246, 0.65) !important;
+}
+#tblNetwork tbody td.blk-catv {
+  background: rgba(231, 192, 232, 0.65) !important;
+}
+#tblNetwork tbody td.blk-jcom {
+  background: rgba(242, 213, 179, 0.65) !important;
+}
+#tblNetwork tbody td.blk-catvsum {
+  background: rgba(232, 198, 234, 0.65) !important;
+}
+#tblNetwork tbody td.blk-fixed {
+  background: rgba(246, 231, 184, 0.65) !important;
+}
+#tblNetwork tbody td.blk-alt {
+  background: rgba(241, 178, 127, 0.65) !important;
+}
+#tblNetwork tbody td.blk-wimax {
+  background: rgba(168, 234, 242, 0.65) !important;
+}
+#tblNetwork tbody td.blk-router {
+  background: rgba(247, 242, 179, 0.65) !important;
+}
+
+/* ===== グループ境界を太く（Excel感） ===== */
+#tblNetwork th.col-sub,
+#tblNetwork td.col-sub {
+  border-left: 2px solid rgba(0, 0, 0, 0.85);
+}
+#tblNetwork th.col-total,
+#tblNetwork td.col-total {
+  border-left: 2px solid rgba(0, 0, 0, 0.95);
+}
+
+/* 店舗名列の右を太く */
+#tblNetwork .sticky-col {
+  border-right: 2px solid rgba(0, 0, 0, 0.85);
+}
+
+/* 数値列の幅を詰める（任意：画像寄せ） */
+#tblNetwork td.num {
+  min-width: 44px;
+  text-align: right;
+}
+#tblNetwork .col-store-name {
+  min-width: 160px;
+}
+
+/* 合計行もExcelっぽく */
+#tblNetwork tfoot td {
+  background: rgba(0, 0, 0, 0.08) !important;
+  font-weight: 900;
+}
+
+/* ===== ヘッダ貫通（透け）対策：Network限定 ===== */
+
+/* thead を完全不透明にして下を貫通させない */
+#tblNetwork thead th {
+  background-clip: padding-box;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  z-index: 8; /* tbodyより必ず上 */
+}
+
+/* 最上段を transparent にしてた場合の対策（ここが貫通の主犯） */
+#tblNetwork thead tr:first-child th {
+  background: #fff !important; /* 透明禁止 */
+}
+
+/* グループ見出し（固定/ルータ）も不透明で */
+#tblNetwork thead th.grp-fixed,
+#tblNetwork thead th.grp-router {
+  background: #fff !important;
+}
+
+/* サービス帯（ヘッダ側は “solid color” にする：rgba禁止） */
+#tblNetwork thead th.blk-auh {
+  background: #f4c7b5 !important;
+}
+#tblNetwork thead th.blk-com {
+  background: #f6f3a5 !important;
+}
+#tblNetwork thead th.blk-big {
+  background: #bfe9f6 !important;
+}
+#tblNetwork thead th.blk-catv {
+  background: #e7c0e8 !important;
+}
+#tblNetwork thead th.blk-jcom {
+  background: #f2d5b3 !important;
+}
+#tblNetwork thead th.blk-catvsum {
+  background: #e8c6ea !important;
+}
+#tblNetwork thead th.blk-fixed {
+  background: #f6e7b8 !important;
+}
+#tblNetwork thead th.blk-alt {
+  background: #f1b27f !important;
+}
+#tblNetwork thead th.blk-wimax {
+  background: #a8eaf2 !important;
+}
+#tblNetwork thead th.blk-router {
+  background: #f7f2b3 !important;
+}
